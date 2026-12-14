@@ -73,6 +73,11 @@ jobs:
       DB_HOST: localhost
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      # Throwaway Active Record Encryption keys for the ephemeral CI test DB only.
+      # Real keys live in the environment, never in the repo.
+      AR_ENCRYPTION_PRIMARY_KEY: "ci_test_primary_key_0123456789abcdef"
+      AR_ENCRYPTION_DETERMINISTIC_KEY: "ci_test_deterministic_key_0123456789ab"
+      AR_ENCRYPTION_KEY_DERIVATION_SALT: "ci_test_key_derivation_salt_0123456789abcdef"
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1

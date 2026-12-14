@@ -39,7 +39,7 @@ seed_cred(acme, law, "Harbor Law domain admin", "HARBOR\\da-acme", "Dom-Hb-9930!
           "Break-glass account. Partners only.")
 seed_cred(acme, law, "Harbor Law backup console", "backupadmin", "Bk-Hb-2218!", "https://backup.harbor.test")
 
-ApiToken.find_or_create_by!(account: acme, name: "PSA sync") { |t| t.token = "acme_" + "a" * 43 }
+ApiToken.find_or_create_by!(account: acme, name: "PSA sync") { |t| t.token_digest = ApiToken.digest("acme_" + "a" * 43) }
 
 # MSP 2: Bluepeak Managed Services (a different tenant)
 bluepeak = seed_msp("Bluepeak Managed Services")
@@ -49,7 +49,7 @@ clinic = bluepeak.companies.find_or_create_by!(name: "Northside Clinic")
 seed_cred(bluepeak, clinic, "Northside EHR admin", "ehr_admin", "Ehr-Ns-6604!", "https://ehr.northside.test")
 seed_cred(bluepeak, clinic, "Northside Wi-Fi", "", "WiFi-Ns-1357!", "")
 
-ApiToken.find_or_create_by!(account: bluepeak, name: "RMM integration") { |t| t.token = "bluepeak_" + "b" * 39 }
+ApiToken.find_or_create_by!(account: bluepeak, name: "RMM integration") { |t| t.token_digest = ApiToken.digest("bluepeak_" + "b" * 39) }
 
 puts "Seeded: #{Account.count} MSPs, #{User.count} users, #{Company.count} companies, #{Credential.count} credentials"
 puts "Every user's password is #{PASSWORD}"

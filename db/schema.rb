@@ -1,4 +1,4 @@
-ActiveRecord::Schema[8.0].define(version: 2026_12_14_000001) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_14_180731) do
   enable_extension "plpgsql"
 
   create_table "accounts", force: :cascade do |t|
@@ -10,11 +10,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_14_000001) do
   create_table "api_tokens", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name", null: false
-    t.string "token", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "token_digest", null: false
     t.index ["account_id"], name: "index_api_tokens_on_account_id"
-    t.index ["token"], name: "index_api_tokens_on_token", unique: true
+    t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
   end
 
   create_table "companies", force: :cascade do |t|
@@ -40,7 +40,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_14_000001) do
     t.bigint "company_id", null: false
     t.string "name", null: false
     t.string "username"
-    t.string "secret"
+    t.text "secret"
     t.string "url"
     t.text "notes"
     t.datetime "created_at", null: false
