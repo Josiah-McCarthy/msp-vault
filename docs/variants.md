@@ -2,7 +2,7 @@
 
 **Reported finding:** cross-tenant credential exposure on `GET /credentials/:id`.
 **Tracking issue:** #20
-**Branch:** `fix/pt-2026-014`
+**Branch / PR:** `fix/pt-2026-014` / [#23](https://github.com/Josiah-McCarthy/msp-vault/pull/23)
 **Tester:** Josiah McCarthy
 **Environment:** GitHub Codespace, `bin/rails server -b 0.0.0.0`, seeded data (`db/seeds.rb`), development mode.
 
@@ -25,18 +25,17 @@ bin/rails runner 'Credential.includes(:company).each { |c| puts [c.id, c.account
 bin/rails runner 'Account.all.each { |a| puts [a.id, a.name].join(" | ") }; Company.all.each { |c| puts [c.id, c.account_id, c.name].join(" | ") }'
 ```
 
-📎 EVIDENCE — paste output:
-
-```
-<paste here>
-```
+Full output: [`evidence/before/00-ids.txt`](evidence/before/00-ids.txt). Confirmed from the run (server log + evidence):
 
 | Thing | ID |
 |---|---|
-| Acme account | `<ACME_ID>` |
-| Bluepeak account | `<BLUEPEAK_ID>` |
-| Harbor Law Group (company) | `<HARBOR_CO_ID>` |
-| Harbor Law domain admin (credential) | `<HARBOR_CRED_ID>` |
+| Acme account | `1` |
+| Bluepeak account | `2` |
+| Harbor Law Group (company) | `2` |
+| Harbor Law domain admin (credential) | `3` |
+| Users: alice / tom / mallory | `1` / `2` / `3` |
+
+The commands below keep the `<...>` placeholders so they work on any seed; substitute the IDs above.
 
 ---
 
@@ -82,7 +81,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
   3. Repeat as `tom@acme.test` (V1b).
 - **Brakeman:** No.
 
-📎 EVIDENCE — Burp request/response (Mallory):
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — Burp request/response (Mallory):
 
 ```
 <paste raw request>
@@ -90,7 +89,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
 <paste response excerpt showing Dom-Hb-9930!>
 ```
 
-📎 EVIDENCE — screenshot: `docs/evidence/v1-mallory.png`, `docs/evidence/v1b-tom.png`
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — screenshot: `docs/evidence/v1-mallory.png`, `docs/evidence/v1b-tom.png`
 
 ## V2 — Credentials list for techs
 
@@ -102,7 +101,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
   company-assignment boundary.
 - **Brakeman:** No.
 
-📎 EVIDENCE — screenshots of `/companies` vs `/credentials` as Tom: `docs/evidence/v2-companies.png`, `docs/evidence/v2-credentials.png`
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — screenshots of `/companies` vs `/credentials` as Tom: `docs/evidence/v2-companies.png`, `docs/evidence/v2-credentials.png`
 
 ## V3 — Credential filed under another MSP's company
 
@@ -117,7 +116,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
 - **Root cause:** `:company_id` is permitted in `credential_params` and never checked against the user's accessible companies.
 - **Brakeman:** No.
 
-📎 EVIDENCE — modified request + runner output:
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — modified request + runner output:
 
 ```
 <paste>
@@ -146,7 +145,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
   The controller passes raw `params[:ids]` through.
 - **Brakeman:** No.
 
-📎 EVIDENCE — Location header + CSV contents:
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — Location header + CSV contents:
 
 ```
 <paste>
@@ -167,7 +166,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
   Note that `show` in the same controller **is** scoped correctly, so the inconsistency sits inside one file.
 - **Brakeman:** No.
 
-📎 EVIDENCE:
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`):
 
 ```
 <paste JSON>
@@ -183,7 +182,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
 - **Root cause:** cache key `"dashboard/stats"` contains no tenant identifier.
 - **Brakeman:** No.
 
-📎 EVIDENCE — screenshot: `docs/evidence/v6-mallory-sees-acme.png`
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — screenshot: `docs/evidence/v6-mallory-sees-acme.png`
 
 ## V7 — Profile mass assignment
 
@@ -196,7 +195,7 @@ They're found by knowing the data model and testing both tenant boundaries, not 
 - **Root cause:** `user_params` permits `:role` and `:account_id`.
 - **Brakeman:** **Yes**. Mass assignment warning on `permit(... :role, :account_id)`.
 
-📎 EVIDENCE — modified request + runner output:
+📎 OPTIONAL EXTRA (text evidence already in `evidence/before/` and `evidence/after/`) — modified request + runner output:
 
 ```
 <paste>
