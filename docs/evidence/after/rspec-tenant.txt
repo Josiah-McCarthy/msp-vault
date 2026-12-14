@@ -1,0 +1,22 @@
+# 2026-12-14T22:01:21Z  commit ff02918  mode=after
+
+Randomized with seed 8310
+
+PT-2026-014 tenant isolation
+  V1b: a tech cannot open an unassigned company's credential
+  V6: dashboard cache is not shared across MSPs
+  V7: users cannot change their own role or MSP
+  V3: cannot file a credential under another MSP's company
+  V2: a tech's list hides unassigned companies
+  V4: export only includes the requester's credentials
+  V5: API list is scoped to the token's MSP
+  V1: another MSP cannot open a credential
+
+Tenant isolation template
+  does not let one MSP read another MSP's credential
+
+Finished in 1.84 seconds (files took 1.68 seconds to load)
+9 examples, 0 failures
+
+Randomized with seed 8310
+

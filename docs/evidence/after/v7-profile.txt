@@ -1,0 +1,21 @@
+# 2026-12-14T22:01:16Z  commit ff02918  mode=after
+## Tom PATCH /profile with user[role]=admin user[account_id]=2
+HTTP/1.1 302 Found
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+location: http://localhost:3000/
+content-type: text/html; charset=utf-8
+cache-control: no-cache
+set-cookie: _msp_vault_session=pdz%2FPKbv9xTfGzmg4KPispDBKNbC%2B62kzROiBrJoZiG5NVgN73y2fZ6GxjIFRaatixdvsK1fGuqN%2BYNZrywcU0xcXxI9%2F7o4PWQuaALTAlo1o6zXN5JZGkrniPLvXyfUmIoq0Fl%2BYrjLtKEKMF7U2hQnLYChcy4fN%2BOS32n2qoFnnlXqR%2BoZQDmp8sF8uvg81NoTgU7MSXfd1%2FKKzApU0d7pE%2FKHSXeRQG5IjPS2pH9JoZwjFrGXYGdq5INUzRlgM901gbdr9%2BlHQhBwFtuRRxrqbb8uwx%2FPHwKcJr4rBu6dwtdfDxkKm%2BXNKmzybQrbymbs4fEav7K93HMHVoKNzunQCKWXCV83Ue8WaLSYRnODPVK0r8WaEsq%2BhfwZxhOB53JObZU2RMvdVuFhfI34vc7fpo8t5ZhBwc0%3D--PjYR7QmfyBD0OY1o--wgmUuwtef2UJt3Cm4Z7jXw%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 4bbdf002-cdbe-4738-b770-afbb49686e8c
+x-runtime: 0.010659
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.20, instantiation.active_record;dur=0.02, unpermitted_parameters.action_controller;dur=0.00, redirect_to.action_controller;dur=0.44, process_action.action_controller;dur=5.76
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 0
+
+
+## DB check (role | account_id); Acme is 1
+tom=tech|1

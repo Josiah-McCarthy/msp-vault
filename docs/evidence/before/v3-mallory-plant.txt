@@ -1,0 +1,22 @@
+# 2026-12-14T21:56:28Z  commit fa4b5e8  mode=before
+## Mallory POST /credentials with credential[company_id]=2 (Acme's Harbor Law)
+HTTP/1.1 302 Found
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+location: http://localhost:3000/credentials/7
+content-type: text/html; charset=utf-8
+cache-control: no-cache
+set-cookie: _msp_vault_session=vW7VTVqqSz%2FdHHIg0fuw0oOJrFGRETSBuyUXIU2WLYyzHMQZl4FzG09%2FJnJxHVE8qLEyvE5o5qqy9EhStiFjpOX6b25NP7MmcCjbx4xqyWq7gea13Rn%2F%2B83m87o6xNE6Lr58GwoWedGw8aBOREnzQB%2BGiq4evDuu%2FJmy%2F2ntSaaN1ninbphopa7C9E%2BMzKForJZMGSFqZxNds3abt2y0CsxWmkHmGuKUGDx4NXGmS23TCSpG2lBxqovKDflCtFKPNcAIBO32k1P%2Fo0kTfoGhxQtbCIl9yZzLwxwCUwcmWv0Lc9zatrxP51TYD6AkqG%2Bl5nu5QsupcPGQXFm%2F9kKWcQb5aFIcQYq1ScWCeBsxM2Arru6KyJFq0UygpyR%2BtTKarTSXW%2FoW8HgKRyl%2BMshn8lVfqPjU45HuQQzvULKt--%2Fc5CRabESCDLkn6W--59uHsZsbZ9r4QBhzHak9Fw%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 1d730a72-c61b-4bd8-bbd5-fb051f29af69
+x-runtime: 0.083621
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=7.21, instantiation.active_record;dur=0.35, start_transaction.active_record;dur=0.01, transaction.active_record;dur=20.40, redirect_to.action_controller;dur=6.16, process_action.action_controller;dur=54.73
+date: Mon, 14 Dec 2026 21:56:28 GMT
+content-length: 0
+
+
+## DB check (id | account_id | company_id | company.account_id | name)
+7 | 2 | 2 | 1 | planted-v3-before
+rows=1

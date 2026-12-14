@@ -1,0 +1,12 @@
+# 2026-12-14T22:01:09Z  commit ff02918  mode=after
+ACME_ID=1
+BP_ID=2
+HARBOR_CO=2
+HARBOR_CRED=3
+
+1 | 1 | Riverside Dental | Riverside firewall admin
+2 | 1 | Riverside Dental | Riverside M365 global admin
+3 | 1 | Harbor Law Group | Harbor Law domain admin
+4 | 1 | Harbor Law Group | Harbor Law backup console
+5 | 2 | Northside Clinic | Northside EHR admin
+6 | 2 | Northside Clinic | Northside Wi-Fi

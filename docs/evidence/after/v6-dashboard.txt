@@ -1,0 +1,146 @@
+# 2026-12-14T22:01:16Z  commit ff02918  mode=after
+## Alice GET / (warms the cache)
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: text/html; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"48d79c03e771628af9507f04cc5ae287"
+cache-control: max-age=0, private, must-revalidate
+set-cookie: _msp_vault_session=UxxGp8SwZ8gnHOEjQo5PfraI3kQDKGjJPp7gXDDrvCOqkQsvrYlqX3L95tSUAtCtpUK3XDrOpUI282E9vU6sVmTmZTA80jkeDg9QsM3c9ltUSTv1zPfsCmG24ciiJBs7seecRxua1wQmDuLG%2FhU5IyFBGdBbXCBCl0w%2F2B7vsajDhbDBVejJVRq5UdZ9WljLmPvt%2BvmRpBSP80uynR%2Bq4qHe7nijfftCfk3U8eBKMPkVOz%2FSNYtuxTj5ZduQgl5IHwM5KFM3bTy%2B0W0%2F%2FGjYf0JAS5HbNionM%2BG%2FMPyg1jXknIjAKWcO2S5T--SFvUjYccawOZafkn--pBFiQDQllnj6y6969%2FtKvg%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 06c6fccc-cf5a-4278-8ed4-adf65d5c135f
+x-runtime: 0.014917
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.45, instantiation.active_record;dur=0.03, cache_read.active_support;dur=0.05, cache_fetch_hit.active_support;dur=0.00, render_template.action_view;dur=0.03, render_layout.action_view;dur=3.98, process_action.action_controller;dur=9.94
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 2792
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="Z_youCguKlukyae4sXu-c6RIO4emRHbI1anm8FIoucH9peRJD5YcmtkJQYWtjXvCbUdCjssEhiAR-CvAfpro4w" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/credentials">Credentials</a>
+        <a href="/reports">Reports</a>
+        <a href="/profile/edit">Alice Admin</a>
+        <form style="display:inline" class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button type="submit">Log out</button><input type="hidden" name="authenticity_token" value="vAxPVEof3rg1l6xXnHwOuB_T30q7KBDbHuNoPAebJlVhyIVIhXgX-ucLhFqTbBsKtj6aCdS-HNK3p757_jO81A" autocomplete="off" /></form>
+    </header>
+    <main>
+      
+      
+      <h2>Acme IT Services</h2>
+<div class="card">
+  <p><strong>2</strong> client companies</p>
+  <p><strong>4</strong> stored credentials</p>
+  <p class="muted">Recently changed:</p>
+  <ul>
+      <li>Harbor Law backup console</li>
+      <li>Harbor Law domain admin</li>
+      <li>Riverside M365 global admin</li>
+      <li>Riverside firewall admin</li>
+  </ul>
+</div>
+
+    </main>
+  </body>
+</html>
+
+## Mallory GET /
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: text/html; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"f39b0f204bf3c5fb68c9dc24df3198a7"
+cache-control: max-age=0, private, must-revalidate
+set-cookie: _msp_vault_session=JuihspdkNWFs571hwwg1KCX0LTPMu50kdV6R9%2FkY2Xiz4OjQPFaW2eFP1eei%2FwK8w7tRKuts4wBGjzyJYNNN%2BIDlqLcZzJaZuI2iolF9DDhsHbfAnc9tUGHKhtlHnb7DK8NYWIu8IIFq%2FVRfhmILqw8yom6p56Yh6ObSMOw3FGJ8IDM5sK7kPlLT31wgDzfWovRdmTHcZPcQkuyT3SG70Eo2SmHLAuREmTtsCaaEL8m%2BP7PTfCBDFOKuAk2LQrptSF3d6hB%2BNlDbzRFC16wJnvyjyYDlmEEklvjbyOtd8xrhzHMQJrt%2B8VpH--H3caIwXwfA5zpsX1--wPPjGc6cT%2BB%2BrfiERBjMIQ%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 8036f65e-6137-4f26-9db5-01889cbf4e2d
+x-runtime: 0.006365
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.33, instantiation.active_record;dur=0.03, cache_read.active_support;dur=0.08, cache_fetch_hit.active_support;dur=0.00, render_template.action_view;dur=0.06, render_layout.action_view;dur=0.69, process_action.action_controller;dur=4.34
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 2705
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="4t78ZvKbugrUJMWz8AqF_If2o2ijjPWEb-pprNe0gfY02w6vpta5uVsNbT76qlbobNbhqslfdXVdbioDMmDqLA" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/credentials">Credentials</a>
+        <a href="/reports">Reports</a>
+        <a href="/profile/edit">Mallory Tech</a>
+        <form style="display:inline" class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button type="submit">Log out</button><input type="hidden" name="authenticity_token" value="cwH5-_0tnYusGCYV_KYL_faNkCViDeCA8OLlGmTYQIEHh0bXdWACR5iqpbNFARlfQpwSxa7JN3L12zEQov35JA" autocomplete="off" /></form>
+    </header>
+    <main>
+      
+      
+      <h2>Bluepeak Managed Services</h2>
+<div class="card">
+  <p><strong>1</strong> client companies</p>
+  <p><strong>2</strong> stored credentials</p>
+  <p class="muted">Recently changed:</p>
+  <ul>
+      <li>Northside Wi-Fi</li>
+      <li>Northside EHR admin</li>
+  </ul>
+</div>
+
+    </main>
+  </body>
+</html>

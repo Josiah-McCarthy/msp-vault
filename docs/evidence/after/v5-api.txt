@@ -1,0 +1,19 @@
+# 2026-12-14T22:01:16Z  commit ff02918  mode=after
+## Bluepeak token GET /api/v1/credentials?company_id=2
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: application/json; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"4f53cda18c2baa0c0354bb5f9a3ecbe5"
+cache-control: max-age=0, private, must-revalidate
+x-request-id: 302b531c-ad99-480c-8f94-b067a5d1d471
+x-runtime: 0.017341
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.82, instantiation.active_record;dur=1.95, process_action.action_controller;dur=9.88
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 2
+
+[]

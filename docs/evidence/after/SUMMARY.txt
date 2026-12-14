@@ -1,0 +1,12 @@
+V1   FIXED       HTTP/1.1 404 Not Found
+V1b  FIXED       HTTP/1.1 404 Not Found
+V2   FIXED       Harbor Law absent from Tom's list
+V3   FIXED       no credential planted under Acme's company
+V4   FIXED       export contains no Acme secrets
+V5   FIXED       API returned no Acme data
+V6   FIXED       Mallory sees only Bluepeak stats
+V7   FIXED       role and account_id unchanged
+
+docs/evidence/after/rspec-full.txt:13 examples, 0 failures
+docs/evidence/after/rspec-tenant.txt:9 examples, 0 failures
+Security Warnings: 6
