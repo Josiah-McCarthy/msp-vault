@@ -9,7 +9,7 @@ Three parts, each one scenario from the job, each tracked as one GitHub issue:
 |---|---|---|---|---|
 | 1 | Pentest finding to remediation | Multi-tenant isolation, authz, own pentest findings, ship fixes | ~2.5 h | Steps 1, 2, 4 |
 | 2 | Extension security sign-off before a release | Browser extension security, credential handling | ~1.5 h | Review + exploit |
-| 3 | Credential storage finding, then a zero-knowledge slice | Credential storage, champion zero-knowledge | ~1.5 h | Steps 1, 2 |
+| 3 | Credential storage finding, then fix the zero-knowledge crypto | Credential storage, champion zero-knowledge | ~2 h | Steps 1, 2 |
 
 Other bugs exist in the code (SQLi, XSS, open redirect and more). They are out of scope.
 If you notice one, log it as "found, out of scope" in your write-up, the way you would on a real engagement.
