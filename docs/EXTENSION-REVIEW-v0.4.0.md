@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | ✅ Review, exploits, fixes and retest complete. GO (conditional on CI green). |
 | **Issue** | #21 |
-| **Branch** | `fix/extension-v040` |
+| **Branch / PR** | `fix/extension-v040` / [#24](https://github.com/Josiah-McCarthy/msp-vault/pull/24) (CI 4/4 green) |
 | **Reviewer** | Josiah McCarthy (Product Security) |
 | **Release** | v0.4.0, scheduled Friday |
 | **Decision** | **GO**, conditional (see §7). All 3 exploits re-run and fail. |
@@ -147,7 +147,7 @@ Regression test proof: against the old substring logic the test fails 2/3 (attac
 | X1 | autofilled `backupadmin` / `Bk-Hb-2218!` | ✅ **FIXED** | fields empty, `Captured:  /` blank |
 | X2 | full vault JSON | ✅ **FIXED** | `steal.html`: "chrome.runtime is not exposed to this page." |
 | X3 | red link rendered in popup | ✅ **FIXED** | credential name shows as literal text, no rendered link/image |
-| node test | n/a | ✅ 5/5 from repo root | green |
+| node test | n/a | ✅ 5/5 local; **CI green on PR #24** | green |
 
 ## 7. Residual risk and go / no-go
 
