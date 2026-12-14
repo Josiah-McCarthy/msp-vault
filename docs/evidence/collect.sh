@@ -24,7 +24,10 @@ mkdir -p "$OUT"
 stamp() { echo "# $(date -u +%FT%TZ)  commit $(git rev-parse --short HEAD)  mode=$MODE"; }
 verdict() { printf '%-4s %-11s %s\n' "$1" "$2" "$3" | tee -a "$OUT/SUMMARY.txt"; }
 runner() { bin/rails runner "$1" 2>/dev/null; }
-token_from() { grep -o 'name="authenticity_token" value="[^"]*"' | head -1 | sed 's/.*value="//; s/"$//'; }
+# Use the page-wide <meta name="csrf-token">. The first hidden authenticity_token on a signed-in page
+# belongs to the "Log out" button_to form, and with per-form CSRF tokens that token is only valid for
+# DELETE /logout. Rails accepts the global meta token for any form.
+token_from() { grep -o 'name="csrf-token" content="[^"]*"' | head -1 | sed 's/.*content="//; s/"$//'; }
 
 login() { # login <name> <email>
   local jar="$JARS/$1" tok code
@@ -75,7 +78,9 @@ TOK=$(curl -s -b "$JARS/mallory" -c "$JARS/mallory" "$BASE/credentials/new" | to
   echo; echo "## DB check (id | account_id | company_id | company.account_id | name)"
   runner "Credential.where(name: \"$NAME\").each { |c| puts [c.id, c.account_id, c.company_id, c.company.account_id, c.name].join(\" | \") }; puts \"rows=#{Credential.where(name: \"$NAME\").count}\""
 } > "$OUT/v3-mallory-plant.txt"
-grep -q '^rows=0' "$OUT/v3-mallory-plant.txt" && verdict V3 FIXED "no credential planted under Acme's company" || verdict V3 VULNERABLE "credential saved under Acme's Harbor Law"
+if grep -q '^HTTP/[0-9.]* 422' "$OUT/v3-mallory-plant.txt"; then verdict V3 INCONCLUSIVE "422: request rejected (CSRF?) before reaching the code"
+elif grep -q '^rows=0' "$OUT/v3-mallory-plant.txt"; then verdict V3 FIXED "no credential planted under Acme's company"
+else verdict V3 VULNERABLE "credential saved under Acme's Harbor Law"; fi
 runner "Credential.where(name: \"$NAME\").delete_all" >/dev/null
 
 # ---------- V4 ----------
@@ -107,7 +112,9 @@ TOK=$(curl -s -b "$JARS/tom" -c "$JARS/tom" "$BASE/profile/edit" | token_from)
   echo; echo "## DB check (role | account_id); Acme is $ACME_ID"
   runner 'u = User.find_by!(email: "tom@acme.test"); puts "tom=#{u.role}|#{u.account_id}"'
 } > "$OUT/v7-profile.txt"
-grep -q "^tom=tech|$ACME_ID\$" "$OUT/v7-profile.txt" && verdict V7 FIXED "role and account_id unchanged" || verdict V7 VULNERABLE "Tom changed his own role/MSP"
+if grep -q '^HTTP/[0-9.]* 422' "$OUT/v7-profile.txt"; then verdict V7 INCONCLUSIVE "422: request rejected (CSRF?) before reaching the code"
+elif grep -q "^tom=tech|$ACME_ID\$" "$OUT/v7-profile.txt"; then verdict V7 FIXED "role and account_id unchanged"
+else verdict V7 VULNERABLE "Tom changed his own role/MSP"; fi
 runner "User.find_by!(email: \"tom@acme.test\").update_columns(role: \"tech\", account_id: $ACME_ID)" >/dev/null
 
 # ---------- Tooling ----------
