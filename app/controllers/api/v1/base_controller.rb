@@ -7,7 +7,7 @@ module Api
 
       def authenticate_token!
         raw = request.authorization.to_s.delete_prefix("Bearer ").strip
-        @api_token = ApiToken.find_by(token: raw)
+        @api_token = ApiToken.authenticate(raw)
         head :unauthorized unless @api_token
       end
 

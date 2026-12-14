@@ -1,0 +1,3 @@
+PBKDF2 iterations: 600000. Trying 480 guesses...
+CRACKED after 94 guesses in 29.18s: passphrase = Riverside2026!, secret = Fw-Rv-8812!
+Rate: 3 guesses/sec on one CPU core. A GPU rig is thousands of times faster.
