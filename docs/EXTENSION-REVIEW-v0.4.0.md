@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Status** | 🟡 DRAFT. Step 1 (code review) complete; exploits, fixes and retest pending |
+| **Status** | ✅ Review, exploits, fixes and retest complete. GO (conditional on CI green). |
 | **Issue** | #21 |
 | **Branch** | `fix/extension-v040` |
 | **Reviewer** | Josiah McCarthy (Product Security) |
 | **Release** | v0.4.0, scheduled Friday |
-| **Decision** | _pending: see §7_ |
+| **Decision** | **GO**, conditional (see §7). All 3 exploits re-run and fail. |
 
 ## 1. Scope
 
@@ -144,9 +144,9 @@ Regression test proof: against the old substring logic the test fails 2/3 (attac
 
 | # | Before | After fix | Expected |
 |---|---|---|---|
-| X1 | autofilled `backupadmin` / `Bk-Hb-2218!` | _pending reload_ | fields stay empty (content script no longer runs on `http://localhost`; origin wouldn't match anyway) |
-| X2 | full vault JSON | _pending reload_ | `steal.html`: "chrome.runtime is not exposed to this page." |
-| X3 | red link rendered in popup | _pending reload_ | credential name shows as **literal text**, no rendered link/image |
+| X1 | autofilled `backupadmin` / `Bk-Hb-2218!` | ✅ **FIXED** | fields empty, `Captured:  /` blank |
+| X2 | full vault JSON | ✅ **FIXED** | `steal.html`: "chrome.runtime is not exposed to this page." |
+| X3 | red link rendered in popup | ✅ **FIXED** | credential name shows as literal text, no rendered link/image |
 | node test | n/a | ✅ 5/5 from repo root | green |
 
 ## 7. Residual risk and go / no-go
