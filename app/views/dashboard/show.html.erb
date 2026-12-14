@@ -1,0 +1,11 @@
+<h2><%= @stats[:account] %></h2>
+<div class="card">
+  <p><strong><%= @stats[:companies] %></strong> client companies</p>
+  <p><strong><%= @stats[:credentials] %></strong> stored credentials</p>
+  <p class="muted">Recently changed:</p>
+  <ul>
+    <% @stats[:recently_changed].each do |name| %>
+      <li><%= name %></li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,8 @@
+<h2>Reports</h2>
+<div class="card">
+  <ul>
+    <% ReportsController::AVAILABLE.each do |type| %>
+      <li><%= link_to type.demodulize.titleize, reports_path(type: type, view: "rows") %></li>
+    <% end %>
+  </ul>
+</div>

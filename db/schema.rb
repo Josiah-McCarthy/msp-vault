@@ -1,0 +1,71 @@
+ActiveRecord::Schema[8.0].define(version: 2026_12_14_000001) do
+  enable_extension "plpgsql"
+
+  create_table "accounts", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "api_tokens", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "token", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_api_tokens_on_account_id"
+    t.index ["token"], name: "index_api_tokens_on_token", unique: true
+  end
+
+  create_table "companies", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_companies_on_account_id"
+  end
+
+  create_table "company_memberships", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "company_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_memberships_on_company_id"
+    t.index ["user_id", "company_id"], name: "index_company_memberships_on_user_id_and_company_id", unique: true
+    t.index ["user_id"], name: "index_company_memberships_on_user_id"
+  end
+
+  create_table "credentials", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "company_id", null: false
+    t.string "name", null: false
+    t.string "username"
+    t.string "secret"
+    t.string "url"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_credentials_on_account_id"
+    t.index ["company_id"], name: "index_credentials_on_company_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "password_digest", null: false
+    t.string "role", default: "tech", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_users_on_account_id"
+    t.index ["email"], name: "index_users_on_email", unique: true
+  end
+
+  add_foreign_key "api_tokens", "accounts"
+  add_foreign_key "companies", "accounts"
+  add_foreign_key "company_memberships", "companies"
+  add_foreign_key "company_memberships", "users"
+  add_foreign_key "credentials", "accounts"
+  add_foreign_key "credentials", "companies"
+  add_foreign_key "users", "accounts"
+end

@@ -1,0 +1,10 @@
+/.bundle
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/public/exports/*
+/config/master.key
+.env
+.byebug_history
+/coverage

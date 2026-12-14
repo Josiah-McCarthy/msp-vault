@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== Installing gems =="
+bundle install
+
+echo "== Preparing database =="
+bin/rails db:prepare
+bin/rails db:seed
+
+echo
+echo "Done. Start the app with: bin/rails server -b 0.0.0.0"
+echo "Logins are listed in LAB.md."

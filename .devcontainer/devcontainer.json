@@ -1,0 +1,25 @@
+{
+  "name": "msp-vault",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "containerEnv": {
+    "DB_HOST": "db",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres"
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "MSP Vault", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bin/setup",
+  "customizations": {
+    "vscode": {
+      "extensions": ["Shopify.ruby-lsp"]
+    }
+  }
+}

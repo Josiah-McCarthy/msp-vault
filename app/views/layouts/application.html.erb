@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+      <% if current_user %>
+        <%= link_to "Dashboard", root_path %>
+        <%= link_to "Companies", companies_path %>
+        <%= link_to "Credentials", credentials_path %>
+        <%= link_to "Reports", reports_path %>
+        <%= link_to current_user.name, edit_profile_path %>
+        <%= button_to "Log out", logout_path, method: :delete, form: { style: "display:inline" } %>
+      <% end %>
+    </header>
+    <main>
+      <% if notice %><div class="flash"><%= notice %></div><% end %>
+      <% if alert %><div class="flash alert"><%= alert %></div><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

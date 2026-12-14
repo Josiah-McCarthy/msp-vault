@@ -1,0 +1,16 @@
+<h2>Your profile</h2>
+<div class="card">
+  <%= form_with model: @user, url: profile_path, method: :patch do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash alert"><%= @user.errors.full_messages.to_sentence %></div>
+    <% end %>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+    <%= f.label :password, "New password (leave blank to keep)" %>
+    <%= f.password_field :password, autocomplete: "new-password" %>
+    <p class="muted">Role: <%= @user.role %> &middot; MSP: <%= @user.account.name %></p>
+    <p><%= f.submit "Save" %></p>
+  <% end %>
+</div>

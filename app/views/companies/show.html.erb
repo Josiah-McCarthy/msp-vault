@@ -1,0 +1,10 @@
+<h2><%= @company.name %></h2>
+<table>
+  <tr><th>Name</th><th>Username</th></tr>
+  <% @credentials.each do |c| %>
+    <tr>
+      <td><%= link_to c.name, credential_path(c) %></td>
+      <td><%= c.username %></td>
+    </tr>
+  <% end %>
+</table>

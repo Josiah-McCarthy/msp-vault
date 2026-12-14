@@ -1,0 +1,10 @@
+<h2>Client companies</h2>
+<table>
+  <tr><th>Name</th><th>Credentials</th></tr>
+  <% @companies.each do |company| %>
+    <tr>
+      <td><%= link_to company.name, company_path(company) %></td>
+      <td><%= current_user.accessible_credentials.where(company: company).count %></td>
+    </tr>
+  <% end %>
+</table>
