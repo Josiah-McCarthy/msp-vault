@@ -1,0 +1,75 @@
+# 2026-12-14T21:56:28Z  commit fa4b5e8  mode=before
+## Tom (Acme tech, not on Harbor Law) GET /credentials/3
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: text/html; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"425c21e1275bf12202c51666f157ca32"
+cache-control: max-age=0, private, must-revalidate
+set-cookie: _msp_vault_session=5mVRw1KKuOY%2F2lEJU3ObSfBO2PHRXM9iWNmLmc636mFv0q%2Fp6l5Bm%2BSna8262JIpUYBI5xMhn%2BruB21oCXEKo6IIJn8gwt2qIkS%2BUTnnsx2nAbEynT89ai9OIpVBURfm41cS%2FDS46SBdjQIz5QTLpaRwqdFBg5il5Xu9FTe%2BK6jQxTWNzg4esseoIVj6HR5r%2FvzR48gVleZluYJstOiO7YnOwZywc7Q0BFDDst2IjpQDGRTNViHPDPqM%2FVDBmz3QENbkpfDdBsGlMzQUk8hvecDnQ77NxsRboG3RVp9hK6pKsGn51e4Z6lKH--7rbDGTGxfU4tQwNU--DOm5wsxm2i%2BjxQ2gKPlO3g%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 998e9456-a512-4e3b-9a66-0a322533aa68
+x-runtime: 0.065044
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=1.14, instantiation.active_record;dur=0.05, render_template.action_view;dur=2.59, render_layout.action_view;dur=3.85, process_action.action_controller;dur=11.38
+date: Mon, 14 Dec 2026 21:56:28 GMT
+content-length: 2910
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="u3Y1y0AMokdBLeBdpRR-unt6kArlqxJUo2la6gxqqXa7CQxiJ3AtXWokRvp6I1jJodC2K3lgJD1HQLeFDumaog" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/credentials">Credentials</a>
+        <a href="/reports">Reports</a>
+        <a href="/profile/edit">Tom Tech</a>
+        <form style="display:inline" class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button type="submit">Log out</button><input type="hidden" name="authenticity_token" value="hiAHizIOlbLct-MgXskZYjXsZVTq-3nnBmBtp_vDxCLEfyBWVgbFEsTyWkqNDE7DBRqbWsyuVNQ192PpCrXjsw" autocomplete="off" /></form>
+    </header>
+    <main>
+      
+      
+      <h2>Harbor Law domain admin</h2>
+<div class="card">
+  <p><span class="muted">Company:</span> Harbor Law Group</p>
+  <p><span class="muted">Username:</span> HARBOR\da-acme</p>
+  <p><span class="muted">Password:</span> <code>Dom-Hb-9930!</code></p>
+  <p><span class="muted">URL:</span> rdp://dc01.harbor.local</p>
+  <p class="muted">Notes:</p>
+  <div>Break-glass account. Partners only.</div>
+</div>
+<p>
+  <a href="/credentials/3/edit">Edit</a> |
+  <a href="/credentials">Back</a>
+</p>
+
+    </main>
+  </body>
+</html>

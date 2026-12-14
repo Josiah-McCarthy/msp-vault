@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if grep -rnE '\b(Credential|Company)\.(find|find_by|where|all)\b' app/controllers app/jobs; then
+  echo "Tenant guard FAILED: load Credential/Company through a scoped association"
+  exit 1
+fi
+echo "Tenant guard OK"

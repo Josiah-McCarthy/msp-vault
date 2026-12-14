@@ -1,0 +1,28 @@
+# 2026-12-14T21:56:32Z  commit fa4b5e8  mode=before
+## Mallory POST /exports ids[]=3
+HTTP/1.1 302 Found
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+location: http://localhost:3000/exports/account-2-2026-12-14.csv
+content-type: text/html; charset=utf-8
+cache-control: no-cache
+set-cookie: _msp_vault_session=ODU63HGVhQa8bHmH6fUBZCT0yHgwv%2FQUw2e0Xr2X63z63CWG397xSAnEKdGjVxm0jirS3kSdyUx%2BakDkeOtUs33tDKDX96qaI0odoIAZyjXoZT14paToUBrSFhCW0Zwagr9ISyAs7KDq0DZsY9VX0lpGlUenEDUxGrSs8NXo1wkECRh192e1GB3gwhY8WSED6vvzZMphUX%2FhwHI86rSjjP9urrdnxgoyiFPT7jABe%2FudgActR1VH0q9oru5cRCckbrEjw7KtzmkQkNmfi3ibUFWMe1MPikeUMRYxcGCnPl1BjGotAgBCHYxSXos90rMJQL4nS6ZJ7uSF4fJdA8X%2FslkPLafX4UIE1fR5yXtX%2FIJvpp8Ts%2FV4dRfQQXU9mhr3KornzBAfcxJ87OJtuGT8euGGghsS3Vg0gapMQ%2F0U--cFhkFVMYlOo3WVzr--PQtcqUdYcjOnEsTf%2FWnRIA%3D%3D; path=/; httponly; samesite=lax
+x-request-id: b9b0a6dc-49dc-4b8a-9b29-22de51da0205
+x-runtime: 0.018814
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.58, instantiation.active_record;dur=0.05, perform_start.active_job;dur=0.01, perform.active_job;dur=5.72, redirect_to.action_controller;dur=1.93, process_action.action_controller;dur=12.66
+date: Mon, 14 Dec 2026 21:56:32 GMT
+content-length: 0
+
+
+## GET http://localhost:3000/exports/account-2-2026-12-14.csv (note: no cookie sent; the file is public)
+HTTP/1.1 200 OK
+last-modified: Mon, 14 Dec 2026 21:56:32 GMT
+content-type: text/csv
+date: Mon, 14 Dec 2026 21:56:32 GMT
+content-length: 101
+
+name,username,secret,url
+Harbor Law domain admin,HARBOR\da-acme,Dom-Hb-9930!,rdp://dc01.harbor.local

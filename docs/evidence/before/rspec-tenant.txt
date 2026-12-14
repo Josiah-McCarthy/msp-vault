@@ -1,0 +1,87 @@
+# 2026-12-14T21:56:37Z  commit fa4b5e8  mode=before
+
+Randomized with seed 41054
+
+PT-2026-014 tenant isolation
+  V2: a tech's list hides unassigned companies (FAILED - 1)
+  V1b: a tech cannot open an unassigned company's credential (FAILED - 2)
+  V1: another MSP cannot open a credential (FAILED - 3)
+  V6: dashboard cache is not shared across MSPs (FAILED - 4)
+  V7: users cannot change their own role or MSP (FAILED - 5)
+  V3: cannot file a credential under another MSP's company (FAILED - 6)
+  V4: export only includes the requester's credentials (FAILED - 7)
+  V5: API list is scoped to the token's MSP (FAILED - 8)
+
+Tenant isolation template
+  does not let one MSP read another MSP's credential (FAILED - 9)
+
+Failures:
+
+  1) PT-2026-014 tenant isolation V2: a tech's list hides unassigned companies
+     Failure/Error: expect(response.body).not_to include(law_cred.name)
+       expected "<!DOCTYPE html>\n<html>\n  <head>\n    <title>MSP Vault (lab)</title>\n    <meta name=\"viewport\" c...V\" data-disable-with=\"Export selected to CSV\" /></p>\n</form>\n    </main>\n  </body>\n</html>\n" not to include "Cred 39ee"
+     # ./spec/requests/tenant_isolation_spec.rb:31:in `block (2 levels) in <top (required)>'
+
+  2) PT-2026-014 tenant isolation V1b: a tech cannot open an unassigned company's credential
+     Failure/Error: expect(response).to have_http_status(:not_found)
+       expected the response to have a not_found status code (404) but it was 200
+     # ./spec/requests/tenant_isolation_spec.rb:25:in `block (2 levels) in <top (required)>'
+
+  3) PT-2026-014 tenant isolation V1: another MSP cannot open a credential
+     Failure/Error: expect(response).to have_http_status(:not_found)
+       expected the response to have a not_found status code (404) but it was 200
+     # ./spec/requests/tenant_isolation_spec.rb:19:in `block (2 levels) in <top (required)>'
+
+  4) PT-2026-014 tenant isolation V6: dashboard cache is not shared across MSPs
+     Failure/Error: expect(response.body).not_to include("Acme IT Services")
+       expected "<!DOCTYPE html>\n<html>\n  <head>\n    <title>MSP Vault (lab)</title>\n    <meta name=\"viewport\" c... <li>Cred 9f48</li>\n      <li>Cred 8223</li>\n  </ul>\n</div>\n\n    </main>\n  </body>\n</html>\n" not to include "Acme IT Services"
+     # ./spec/requests/tenant_isolation_spec.rb:58:in `block (2 levels) in <top (required)>'
+
+  5) PT-2026-014 tenant isolation V7: users cannot change their own role or MSP
+     Failure/Error: expect(tom.role).to eq("tech")
+
+       expected: "tech"
+            got: "admin"
+
+       (compared using ==)
+     # ./spec/requests/tenant_isolation_spec.rb:65:in `block (2 levels) in <top (required)>'
+
+  6) PT-2026-014 tenant isolation V3: cannot file a credential under another MSP's company
+     Failure/Error: expect(Credential.find_by(name: "planted")).to be_nil
+
+       expected: nil
+            got: #<Credential id: 31, account_id: 26, company_id: 29, name: "planted", username: nil, secret: nil, url...reated_at: "2026-12-14 21:56:40.046589000 +0000", updated_at: "2026-12-14 21:56:40.046589000 +0000">
+     # ./spec/requests/tenant_isolation_spec.rb:37:in `block (2 levels) in <top (required)>'
+
+  7) PT-2026-014 tenant isolation V4: export only includes the requester's credentials
+     Failure/Error: expect(File.read(file)).not_to include("LAW-SECRET")
+       expected "name,username,secret,url\nCred aeaa,admin,LAW-SECRET,\n" not to include "LAW-SECRET"
+     # ./spec/requests/tenant_isolation_spec.rb:44:in `block (2 levels) in <top (required)>'
+
+  8) PT-2026-014 tenant isolation V5: API list is scoped to the token's MSP
+     Failure/Error: expect(response.body).not_to include("LAW-SECRET")
+       expected "[{\"id\":35,\"company_id\":33,\"name\":\"Cred ff79\",\"username\":\"admin\",\"secret\":\"LAW-SECRET\",\"url\":null}]" not to include "LAW-SECRET"
+     # ./spec/requests/tenant_isolation_spec.rb:50:in `block (2 levels) in <top (required)>'
+
+  9) Tenant isolation template does not let one MSP read another MSP's credential
+     Failure/Error: expect(response).to have_http_status(:not_found)
+       expected the response to have a not_found status code (404) but it was 200
+     # ./spec/requests/tenant_isolation_template_spec.rb:18:in `block (2 levels) in <top (required)>'
+
+Finished in 1.4 seconds (files took 1.57 seconds to load)
+9 examples, 9 failures
+
+Failed examples:
+
+rspec ./spec/requests/tenant_isolation_spec.rb:28 # PT-2026-014 tenant isolation V2: a tech's list hides unassigned companies
+rspec ./spec/requests/tenant_isolation_spec.rb:22 # PT-2026-014 tenant isolation V1b: a tech cannot open an unassigned company's credential
+rspec ./spec/requests/tenant_isolation_spec.rb:16 # PT-2026-014 tenant isolation V1: another MSP cannot open a credential
+rspec ./spec/requests/tenant_isolation_spec.rb:53 # PT-2026-014 tenant isolation V6: dashboard cache is not shared across MSPs
+rspec ./spec/requests/tenant_isolation_spec.rb:61 # PT-2026-014 tenant isolation V7: users cannot change their own role or MSP
+rspec ./spec/requests/tenant_isolation_spec.rb:34 # PT-2026-014 tenant isolation V3: cannot file a credential under another MSP's company
+rspec ./spec/requests/tenant_isolation_spec.rb:40 # PT-2026-014 tenant isolation V4: export only includes the requester's credentials
+rspec ./spec/requests/tenant_isolation_spec.rb:47 # PT-2026-014 tenant isolation V5: API list is scoped to the token's MSP
+rspec ./spec/requests/tenant_isolation_template_spec.rb:14 # Tenant isolation template does not let one MSP read another MSP's credential
+
+Randomized with seed 41054
+

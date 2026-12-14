@@ -3,7 +3,8 @@ require "csv"
 # Writes a CSV of credentials for an MSP and returns the file path.
 class ExportJob < ApplicationJob
   def perform(credential_ids, account_id)
-    credentials = Credential.where(id: credential_ids)
+    # Defense in depth: scope to the account even if a caller passes foreign IDs.
+    credentials = Account.find(account_id).credentials.where(id: credential_ids)
 
     dir = Rails.root.join("public", "exports")
     FileUtils.mkdir_p(dir)

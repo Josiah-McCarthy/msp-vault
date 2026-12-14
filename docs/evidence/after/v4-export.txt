@@ -1,0 +1,27 @@
+# 2026-12-14T22:01:16Z  commit ff02918  mode=after
+## Mallory POST /exports ids[]=3
+HTTP/1.1 302 Found
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+location: http://localhost:3000/exports/account-2-2026-12-14.csv
+content-type: text/html; charset=utf-8
+cache-control: no-cache
+set-cookie: _msp_vault_session=%2Bg%2FJblyHSiWMW%2BdjX7xUBstHa8zoOdZ8QEAgWvKaSavAkK2099HWGtWyhC3KsrWUg0x4NBLslehYhFv8nIo5bbvlrHkREPm1ga8Zo0spjLvJN1bPYH%2Ff8VyRZsILeyppPke4FV18X6ejkJ%2Bvf9dREEDx0k%2FiSMgD06B7Aq2qhpmQTGBBY%2B7WaEwLmuSyl1uJkeK1xfXhGBkfecYyksHRhksGC%2Bf3JWDIGjJ5uCtI%2BQs%2BebJ7wUmMxqxEWNncNhV8aCJ%2FU7T5k7JnCRQO%2B3Vld59m7vxN8qE0NzV60dKIUZKmNjYqJ9JD3Gu%2B--j49kXLSGp23zNkc3--1T45jjwN2nrkdRPq0Ejszg%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 473cb4c3-26c6-4730-862c-f3b29dcd3c5f
+x-runtime: 0.034166
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.82, instantiation.active_record;dur=0.29, perform_start.active_job;dur=0.00, perform.active_job;dur=3.64, redirect_to.action_controller;dur=1.51, process_action.action_controller;dur=12.58
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 0
+
+
+## GET http://localhost:3000/exports/account-2-2026-12-14.csv (note: no cookie sent; the file is public)
+HTTP/1.1 200 OK
+last-modified: Mon, 14 Dec 2026 22:01:16 GMT
+content-type: text/csv
+date: Mon, 14 Dec 2026 22:01:16 GMT
+content-length: 25
+
+name,username,secret,url

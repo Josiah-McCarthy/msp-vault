@@ -9,6 +9,13 @@ permissions:
   contents: read
 
 jobs:
+  tenant-guard:
+    name: Tenant guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bin/tenant_guard
+
   brakeman:
     name: Brakeman (SAST)
     runs-on: ubuntu-latest

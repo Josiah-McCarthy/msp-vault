@@ -1,0 +1,180 @@
+# 2026-12-14T21:56:28Z  commit fa4b5e8  mode=before
+## Tom GET /companies
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: text/html; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"79b0f8f771d013a698dd84580703be2c"
+cache-control: max-age=0, private, must-revalidate
+set-cookie: _msp_vault_session=nZnCSXYc2tlqs7l%2BUZGdDqIKIta8XBeuRUF6ylq13B8ttdU8Bp1H3%2F4FSgGQV%2FBGjpJloBt7o26wWsMcosm567xxpu7IyKHSGAXHrs9FiMySoT1EYfQiqRKEPlRTBUMgr4aMdkRlzNu6XXMsnUN1ry6fubTDoWzgxYLZXaWPlTcfl1WvSR3vHCoxPx6MFLW68J1e%2FgIrwAAQCRbcqOLoLhr4ohtXP9VpvkSKNrA5mfuJSo0WXKbgDqWLZcmn1ACgNIRDeiCVk9k4byYzw74NpTV0iQonpzpNrYDDaL%2F0rHij8FFYuyEf%2BUur--CNx5kFDliunLyK7S--JUBdEFshwF7tf5uC5i2tMw%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 1f2cc969-ff75-4861-96f4-e1b0c6410c72
+x-runtime: 0.061649
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=2.91, instantiation.active_record;dur=0.39, render_template.action_view;dur=30.92, render_layout.action_view;dur=33.92, process_action.action_controller;dur=57.74
+date: Mon, 14 Dec 2026 21:56:28 GMT
+content-length: 2609
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="23O8an6D2zwTSippiOxxfA_kJO-nkcX9nBNFX5yo-OrbDIXDGf9UJjhDjM5X21cP1U4Czjta85R4OqgwnivLPg" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/credentials">Credentials</a>
+        <a href="/reports">Reports</a>
+        <a href="/profile/edit">Tom Tech</a>
+        <form style="display:inline" class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button type="submit">Log out</button><input type="hidden" name="authenticity_token" value="_nRrVmfx80D-lsg6CfXKUSHion94hd4AZFoy5Gbhzfe8K0yLA_mj4ObTcVDaMJ3wERRccV7Q8zNXzTyql5fqZg" autocomplete="off" /></form>
+    </header>
+    <main>
+      
+      
+      <h2>Client companies</h2>
+<table>
+  <tr><th>Name</th><th>Credentials</th></tr>
+    <tr>
+      <td><a href="/companies/1">Riverside Dental</a></td>
+      <td>2</td>
+    </tr>
+</table>
+
+    </main>
+  </body>
+</html>
+
+## Tom GET /credentials
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: text/html; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"21427b30176efa50b4a921b9281038d2"
+cache-control: max-age=0, private, must-revalidate
+set-cookie: _msp_vault_session=olhBxL3BULH825wnF%2F5qwUdH0Bk00wV14ivZgIa9kHgcpce10GV5e723gsepCA9NVfl15D0fBfN%2FW4YiKXeilQ8TDJYKl9MGpe4%2Bxa%2Fy2E%2BMc44N3pwqY2giGXvtAiQt1Ra5RsGCD92sP9LGUncT6p%2F85G%2BEN0Jr0hRJpx%2BtkbeHlkTizkByxG1GoV2O6TvRol9gAPCxIGRpvcIJR7GUGo1vj6ZIa6L8VqotOOVjYCKRbJgRQvScjv7KHrK65vO1zMuLRdbAqff9HGfsLYjjYsoIWfHn26k5dfz1%2B5EDby9GcvBPS7CMUAig--tKGmOvUO6hiEIWgC--WShPhwGfhQcQefadQCjV0g%3D%3D; path=/; httponly; samesite=lax
+x-request-id: 10fb6b40-31a7-4ed3-8e8f-d1d406842f86
+x-runtime: 0.055171
+server-timing: start_processing.action_controller;dur=0.13, sql.active_record;dur=0.95, instantiation.active_record;dur=1.34, render_template.action_view;dur=21.50, render_layout.action_view;dur=22.66, process_action.action_controller;dur=32.98
+date: Mon, 14 Dec 2026 21:56:28 GMT
+content-length: 4556
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MSP Vault (lab)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="DFcbUXh2mCJiERF4sVC1sCWORwKb6ZNs9BfMyRz8aIgMKCL4HwoXOEkYt99uZ5PD_yRhIwcipQUQPiGmHn9bXA" />
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+      header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+      header a, header button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+      header .brand { font-weight: 700; margin-right: auto; }
+      main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e6eb; }
+      .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+      .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #e8f3ec; }
+      .flash.alert { background: #fbeaea; }
+      .banner { background: #fff4d6; padding: 6px 24px; font-size: 13px; }
+      label { display: block; margin-top: 10px; font-size: 14px; }
+      input, textarea, select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .muted { color: #6b7385; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Deliberately vulnerable training app. Synthetic data only. Do not deploy.</div>
+    <header>
+      <span class="brand">MSP Vault</span>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/credentials">Credentials</a>
+        <a href="/reports">Reports</a>
+        <a href="/profile/edit">Tom Tech</a>
+        <form style="display:inline" class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button type="submit">Log out</button><input type="hidden" name="authenticity_token" value="JrUO1ze3ygnpYqLK2FD3q-QovbyjZ2JTo9qqQ4K1oM9k6ikKU7-aqfEnG6ALlaAK1N5DsoUyT2CQTaQNc8OHXg" autocomplete="off" /></form>
+    </header>
+    <main>
+      
+      
+      <div class="row">
+  <h2 style="margin-right:auto">Credentials</h2>
+  <a href="/credentials/new">New credential</a>
+</div>
+
+<form class="row" action="/credentials" accept-charset="UTF-8" method="get">
+  <input placeholder="Search by name" type="text" name="q" id="q" />
+  <input type="submit" name="commit" value="Search" data-disable-with="Search" />
+</form>
+<form action="/exports" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="G7R0yIaB5ovhOPtWvsMuiRy6BWayNHN_tNtv25HKvyMFum54VoFJoytctN7PeKZXK-mCRoVZNNAYzeNuzpCvnw" autocomplete="off" />
+  <table>
+    <tr>
+      <th></th>
+      <th><a href="/credentials?sort=credentials.name">Name</a></th>
+      <th><a href="/credentials?sort=companies.name">Company</a></th>
+      <th>Username</th>
+      <th><a href="/credentials?sort=credentials.updated_at+desc">Updated</a></th>
+    </tr>
+      <tr>
+        <td><input type="checkbox" name="ids[]" id="ids_4" value="4" /></td>
+        <td><a href="/credentials/4">Harbor Law backup console</a></td>
+        <td>Harbor Law Group</td>
+        <td>backupadmin</td>
+        <td class="muted">2026-12-14</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="ids[]" id="ids_3" value="3" /></td>
+        <td><a href="/credentials/3">Harbor Law domain admin</a></td>
+        <td>Harbor Law Group</td>
+        <td>HARBOR\da-acme</td>
+        <td class="muted">2026-12-14</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="ids[]" id="ids_1" value="1" /></td>
+        <td><a href="/credentials/1">Riverside firewall admin</a></td>
+        <td>Riverside Dental</td>
+        <td>admin</td>
+        <td class="muted">2026-12-14</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="ids[]" id="ids_2" value="2" /></td>
+        <td><a href="/credentials/2">Riverside M365 global admin</a></td>
+        <td>Riverside Dental</td>
+        <td>it@riversidedental.test</td>
+        <td class="muted">2026-12-14</td>
+      </tr>
+  </table>
+  <p><input type="submit" name="commit" value="Export selected to CSV" data-disable-with="Export selected to CSV" /></p>
+</form>
+    </main>
+  </body>
+</html>

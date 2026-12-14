@@ -1,0 +1,96 @@
+# 2026-12-14T22:01:20Z  commit ff02918  mode=after
+Brakeman v8.1.1
+Loading scanner...
+Scanning /workspaces/msp-vault
+Processing gems...
+Processing configuration...
+Finding files...
+Parsing files...
+Detecting file types...
+Processing initializers...
+Processing libraries...
+Processing routes...
+Processing templates...
+Processing data flow...
+Processing models...
+Processing controllers...
+Processing data flow...
+Indexing method calls...
+Running 80 checks in parallel...
+Generating report...
+
+== Brakeman Report ==
+
+Application Path: /workspaces/msp-vault
+Rails Version: 8.1.4.1
+Brakeman Version: 8.1.1
+Scan Date: 2026-12-14 22:01:20 +0000
+Duration: 0.297024198 seconds
+Checks Run: BasicAuth, BasicAuthTimingAttack, CSRFTokenForgeryCVE, ContentTag, CookieSerialization, CreateWith, CrossSiteScripting, DefaultRoutes, Deserialize, DetailedExceptions, DigestDoS, DynamicFinders, EOLRails, EOLRuby, EscapeFunction, Evaluation, Execute, FileAccess, FileDisclosure, FilterSkipping, ForgerySetting, HeaderDoS, I18nXSS, JRubyXML, JSONEncoding, JSONEntityEscape, JSONParsing, LinkTo, LinkToHref, MailTo, MassAssignment, MimeTypeDoS, ModelAttrAccessible, ModelAttributes, ModelSerialize, NestedAttributes, NestedAttributesBypass, NumberToCurrency, PageCachingCVE, Pathname, PermitAttributes, QuoteTableName, Ransack, Redirect, RegexDoS, Render, RenderDoS, RenderInline, RenderRCE, ResponseSplitting, RouteDoS, Ruby2Shell, SQL, SQLCVEs, SSLVerify, SafeBufferManipulation, SanitizeConfigCve, SanitizeMethods, SelectTag, SelectVulnerability, Send, SendFile, SessionManipulation, SessionSettings, SimpleFormat, SingleQuotes, SkipBeforeFilter, SprocketsPathTraversal, StripTags, SymbolDoSCVE, TemplateInjection, TranslateBug, UnsafeReflection, UnsafeReflectionMethods, ValidationRegex, VerbConfusion, WeakRSAKey, WithoutProtection, XMLDoS, YAMLParsing
+
+== Overview ==
+
+Controllers: 11
+Models: 11
+Templates: 12
+Errors: 0
+Security Warnings: 6
+
+== Warning Types ==
+
+Cross-Site Scripting: 1
+Dangerous Send: 1
+Redirect: 1
+Remote Code Execution: 1
+SQL Injection: 2
+
+== Warnings ==
+
+Confidence: High
+Category: Dangerous Send
+Check: Send
+Message: User controlled method execution
+Code: params[:type].constantize.new(current_account).public_send(params.fetch(:view, "rows"))
+File: app/controllers/reports_controller.rb
+Line: 10
+
+Confidence: High
+Category: Remote Code Execution
+Check: UnsafeReflection
+Message: Unsafe reflection method `constantize` called on parameter value
+Code: params[:type].constantize
+File: app/controllers/reports_controller.rb
+Line: 9
+
+Confidence: High
+Category: SQL Injection
+Check: SQL
+Message: Possible SQL injection
+Code: Arel.sql((params[:sort] or "credentials.name"))
+File: app/controllers/credentials_controller.rb
+Line: 11
+
+Confidence: Medium
+Category: SQL Injection
+Check: SQL
+Message: Possible SQL injection
+Code: current_user.accessible_credentials.includes(:company).where("credentials.name ILIKE '%#{params[:q]}%'")
+File: app/controllers/credentials_controller.rb
+Line: 6
+
+Confidence: Weak
+Category: Cross-Site Scripting
+Check: CrossSiteScripting
+Message: Unescaped model attribute
+Code: current_user.accessible_credentials.find(params[:id]).notes.to_s
+File: app/views/credentials/show.html.erb
+Line: 8
+
+Confidence: Weak
+Category: Redirect
+Check: Redirect
+Message: Possible unprotected redirect
+Code: redirect_to((params[:return_to] or root_path), :allow_other_host => true)
+File: app/controllers/sessions_controller.rb
+Line: 12
+

@@ -1,6 +1,6 @@
 class DashboardController < ApplicationController
   def show
-    @stats = Rails.cache.fetch("dashboard/stats", expires_in: 10.minutes) do
+    @stats = Rails.cache.fetch(["dashboard/stats", current_account.id], expires_in: 10.minutes) do
       {
         account: current_account.name,
         companies: current_account.companies.count,

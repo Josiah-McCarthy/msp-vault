@@ -1,6 +1,6 @@
 class CredentialsController < ApplicationController
   def index
-    @credentials = current_account.credentials.includes(:company)
+    @credentials = current_user.accessible_credentials.includes(:company)
 
     if params[:q].present?
       @credentials = @credentials.where("credentials.name ILIKE '%#{params[:q]}%'")
@@ -12,7 +12,7 @@ class CredentialsController < ApplicationController
   end
 
   def show
-    @credential = Credential.find(params[:id])
+    @credential = current_user.accessible_credentials.find(params[:id])
   end
 
   def new
@@ -20,7 +20,8 @@ class CredentialsController < ApplicationController
   end
 
   def create
-    @credential = current_account.credentials.new(credential_params)
+    @credential = current_account.credentials.new(credential_params.except(:company_id))
+    @credential.company = current_user.accessible_companies.find(credential_params[:company_id])
 
     if @credential.save
       redirect_to @credential, notice: "Credential saved"
@@ -35,8 +36,12 @@ class CredentialsController < ApplicationController
 
   def update
     @credential = current_user.accessible_credentials.find(params[:id])
+    @credential.assign_attributes(credential_params.except(:company_id))
+    if credential_params.key?(:company_id)
+      @credential.company = current_user.accessible_companies.find(credential_params[:company_id])
+    end
 
-    if @credential.update(credential_params)
+    if @credential.save
       redirect_to @credential, notice: "Credential updated"
     else
       render :edit, status: :unprocessable_entity

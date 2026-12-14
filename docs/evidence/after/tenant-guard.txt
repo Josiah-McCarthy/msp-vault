@@ -1,0 +1,3 @@
+# 2026-12-14T22:01:29Z  commit ff02918  mode=after
+Tenant guard OK
+exit=0

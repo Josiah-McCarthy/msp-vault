@@ -1,0 +1,19 @@
+# 2026-12-14T21:56:32Z  commit fa4b5e8  mode=before
+## Bluepeak token GET /api/v1/credentials?company_id=2
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: application/json; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"a246af403487372ff215347376ae85cf"
+cache-control: max-age=0, private, must-revalidate
+x-request-id: ce15baa0-ac49-4a23-acb4-6fe3df58f2a4
+x-runtime: 0.015406
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=0.61, instantiation.active_record;dur=1.02, process_action.action_controller;dur=8.54
+date: Mon, 14 Dec 2026 21:56:32 GMT
+content-length: 285
+
+[{"id":3,"company_id":2,"name":"Harbor Law domain admin","username":"HARBOR\\da-acme","secret":"Dom-Hb-9930!","url":"rdp://dc01.harbor.local"},{"id":4,"company_id":2,"name":"Harbor Law backup console","username":"backupadmin","secret":"Bk-Hb-2218!","url":"https://backup.harbor.test"}]
