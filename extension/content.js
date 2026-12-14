@@ -1,14 +1,14 @@
-// Runs in every page. Finds login forms and fills them.
+// Runs in the top frame of pages and fills a login form only when a stored
+// credential's origin exactly matches this page (decided in the service worker).
 
 (async function autofill() {
   const passwordField = document.querySelector('input[type="password"]');
   if (!passwordField) return;
 
-  const matches = await chrome.runtime.sendMessage({
-    type: "credentialsForPage",
-    pageUrl: window.location.href
-  });
-  if (!matches || matches.length === 0) return;
+  // No pageUrl is sent: the worker uses the message sender's real origin, so a
+  // page cannot lie about who it is.
+  const matches = await chrome.runtime.sendMessage({ type: "credentialsForPage" });
+  if (!Array.isArray(matches) || matches.length === 0) return;
 
   const credential = matches[0];
   const form = passwordField.form || document;
@@ -18,7 +18,5 @@
 
   if (userField) userField.value = credential.username || "";
   passwordField.value = credential.secret || "";
-
-  // Let the page know so its own validation runs.
   passwordField.dispatchEvent(new Event("input", { bubbles: true }));
 })();

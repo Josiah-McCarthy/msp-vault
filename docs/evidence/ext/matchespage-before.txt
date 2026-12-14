@@ -1,0 +1,11 @@
+# matchesPage() from extension/background.js @ 02c185e (v0.4.0), run in Node v23.6.1 on 2026-12-14T22:17:56Z
+# Credential URLs from db/seeds.rb (Acme). FILLS = extension would autofill that credential on the page.
+FILLS https://backup.harbor.test/login  ->  Harbor Law backup console
+FILLS http://localhost:8000/login.html?backup.harbor.test  ->  Harbor Law backup console
+FILLS http://localhost:8000/login.html#backup.harbor.test  ->  Harbor Law backup console
+FILLS http://localhost:8000/backup.harbor.test/login.html  ->  Harbor Law backup console
+FILLS https://backup.harbor.test.evil.example/login  ->  Harbor Law backup console
+FILLS http://backup.harbor.test/login  ->  Harbor Law backup console
+FILLS https://evil.example/?r=admin.microsoft.com  ->  Riverside M365 global admin
+FILLS http://10.10.0.10/  ->  Riverside firewall admin
+safe  https://example.com/

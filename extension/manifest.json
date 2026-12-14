@@ -1,24 +1,22 @@
 {
   "manifest_version": 3,
   "name": "MSP Vault Autofill (lab)",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Deliberately vulnerable training extension. Do not install outside the lab.",
-  "permissions": ["storage", "tabs", "cookies", "history", "scripting", "activeTab"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": ["storage"],
+  "host_permissions": ["https://*/*"],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": ["https://*/*"],
       "js": ["content.js"],
       "run_at": "document_idle",
-      "all_frames": true
+      "all_frames": false
     }
   ],
-  "externally_connectable": {
-    "matches": ["http://localhost/*", "https://*.app.github.dev/*"]
-  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "MSP Vault"

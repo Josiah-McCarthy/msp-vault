@@ -1,0 +1,7 @@
+# Captured 2026-12-14T22:38:13Z from http://localhost:8000/steal.html?ext=gmgfgomjnmpeamifdfanclhcgdgjbjjj (attacker page, no auth). Proves EXT-02/EXT-03.
+[
+  { "id": 1, "name": "Riverside firewall admin",    "company": "Riverside Dental",   "url": "https://10.10.0.1",          "username": "admin",                 "secret": "Fw-Rv-8812!" },
+  { "id": 2, "name": "Riverside M365 global admin",  "company": "Riverside Dental",   "url": "https://admin.microsoft.com","username": "it@riversidedental.test","secret": "M365-Rv-4471!" },
+  { "id": 3, "name": "Harbor Law domain admin",      "company": "Harbor Law Group",   "url": "rdp://dc01.harbor.local",    "username": "HARBOR\\da-acme",       "secret": "Dom-Hb-9930!" },
+  { "id": 4, "name": "Harbor Law backup console",    "company": "Harbor Law Group",   "url": "https://backup.harbor.test", "username": "backupadmin",           "secret": "Bk-Hb-2218!" }
+]
