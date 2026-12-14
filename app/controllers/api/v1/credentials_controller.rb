@@ -5,7 +5,7 @@ module Api
 
       # GET /api/v1/credentials?company_id=3
       def index
-        credentials = Credential.where(company_id: params[:company_id])
+        credentials = token_account.credentials.where(company_id: params[:company_id])
         render json: credentials.as_json(only: FIELDS)
       end
 
