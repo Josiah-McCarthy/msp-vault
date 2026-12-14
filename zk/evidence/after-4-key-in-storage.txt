@@ -1,0 +1,2 @@
+localStorage: { 'mspvault.hasVaultKey': '1' }
+No raw key in storage (good, if you fixed it)

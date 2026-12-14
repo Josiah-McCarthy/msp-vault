@@ -1,0 +1,4 @@
+localStorage: { 'mspvault.vaultKey': '1xwdpIkdKLUG2F8fvt3C5ETtJ1Nxhkf2MbU4MM6uDzs=' }
+riversideFirewall: Fw-Rv-8812!
+harborDomainAdmin: Dom-Hb-9930!
+EXPLOIT WORKS: every secret in the vault, no passphrase needed

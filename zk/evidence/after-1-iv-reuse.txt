@@ -1,0 +1,4 @@
+old iv: tBDOo6C40lYGECGk
+new iv: IHAnWzUyGBYncVaw
+recovered new password: ωD'��|\���
+exploit failed (good, if you fixed it)
