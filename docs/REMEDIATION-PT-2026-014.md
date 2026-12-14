@@ -82,16 +82,26 @@ Every Phase 2 attack was replayed against the vulnerable commit and against the 
 
 | # | Expected after fix | Observed (from `after/SUMMARY.txt`) |
 |---|---|---|
-| V1 | 404 for Mallory | `<fill from run>` |
-| V1b | 404 for Tom | `<fill from run>` |
-| V2 | Harbor Law absent from Tom's list | `<fill from run>` |
-| V3 | 404, nothing saved | `<fill from run>` |
-| V4 | Export CSV has a header row only | `<fill from run>` |
-| V5 | `[]` | `<fill from run>` |
-| V6 | Mallory sees "Bluepeak Managed Services" | `<fill from run>` |
-| V7 | Tom still `tech` in Acme | `<fill from run>` |
-| Specs | `bundle exec rspec` green | `<fill from evidence/after/rspec-full.txt>` |
+| V1 | 404 for Mallory | Before: VULNERABLE (password returned). After: **FIXED**, `HTTP/1.1 404 Not Found` |
+| V1b | 404 for Tom | Before: VULNERABLE. After: **FIXED**, `HTTP/1.1 404 Not Found` |
+| V2 | Harbor Law absent from Tom's list | Before: VULNERABLE. After: **FIXED**, Harbor Law absent |
+| V3 | 404, nothing saved | Before: VULNERABLE (`INSERT ... account_id=2, company_id=2`, 302). After: **FIXED**, no row created |
+| V4 | Export CSV has a header row only | Before: VULNERABLE (Acme secret in `account-2-…csv`). After: **FIXED**, no Acme secrets |
+| V5 | `[]` | Before: VULNERABLE. After: **FIXED**, no Acme data |
+| V6 | Mallory sees "Bluepeak Managed Services" | Before: VULNERABLE (Acme header). After: **FIXED**, Bluepeak stats only |
+| V7 | Tom still `tech` in Acme | Before: VULNERABLE (`UPDATE users SET account_id=2, role='admin'`). After: **FIXED**, unchanged |
+| Specs | `bundle exec rspec` green | Before: 9 examples, 9 failures. After: see `evidence/after/rspec-full.txt` |
 | CI | All jobs green on the PR | `<PR checks link>` |
+
+**Brakeman, before → after:** 8 → 6 warnings. Removed: 2× Mass Assignment, `users_controller.rb:19` (V7 `:role`, `:account_id`).
+Remaining 6 are the out-of-scope findings in §9 (2× SQLi, XSS, open redirect, unsafe reflection, dangerous send).
+Brakeman raised **no** warning for V1–V6.
+
+**Test note:** the un-skipped template spec first failed after the fix because the test environment renders Rails'
+detailed error page. That page prints source extracts from the stack trace, including the spec's own
+`secret: "do-not-leak"` line. It was confirmed as a false positive (status 404, the only match was spec source code) and the spec
+now renders errors as production does (`show_detailed_exceptions = false`). Production already sets
+`consider_all_requests_local = false`.
 
 ## 7. CI guard: so it can't come back
 
