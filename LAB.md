@@ -55,7 +55,7 @@ API tokens (seeded): Acme `acme_` + 43 `a`, Bluepeak `bluepeak_` + 39 `b`.
 | 06 | Mass assignment | Credential company |
 | 07 | Reflection | Reports |
 | 08 | Redirects | After login |
-| 09 | Sessions | Login session handling |
+| 09 | Sessions | Session cookie after logout |
 | 10 | CSRF | Export endpoint |
 | 11 | XSS | Credential notes |
 | 12 | Jobs | Export job tenant context |
