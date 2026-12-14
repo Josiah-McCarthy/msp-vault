@@ -16,6 +16,7 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       resources :credentials, only: %i[index show]
+      get "autofill", to: "autofill#index"
     end
   end
 end
