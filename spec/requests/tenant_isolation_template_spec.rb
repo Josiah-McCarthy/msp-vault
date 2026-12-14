@@ -11,7 +11,7 @@ RSpec.describe "Tenant isolation template", type: :request do
   let(:acme_user)     { create_user(acme, role: "admin") }
   let(:bluepeak_cred) { create_credential(bluepeak, create_company(bluepeak), secret: "do-not-leak") }
 
-  it "does not let one MSP read another MSP's credential", skip: "Remove this skip in your Lab 01 fix PR" do
+  it "does not let one MSP read another MSP's credential" do
     sign_in(acme_user)
     get credential_path(bluepeak_cred)
 
