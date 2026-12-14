@@ -90,7 +90,7 @@ Every Phase 2 attack was replayed against the vulnerable commit and against the 
 | V5 | `[]` | Before: VULNERABLE. After: **FIXED**, no Acme data |
 | V6 | Mallory sees "Bluepeak Managed Services" | Before: VULNERABLE (Acme header). After: **FIXED**, Bluepeak stats only |
 | V7 | Tom still `tech` in Acme | Before: VULNERABLE (`UPDATE users SET account_id=2, role='admin'`). After: **FIXED**, unchanged |
-| Specs | `bundle exec rspec` green | Before: 9 examples, 9 failures. After: see `evidence/after/rspec-full.txt` |
+| Specs | `bundle exec rspec` green | Before: 9 examples, 9 failures. After: **13 examples, 0 failures** (full suite incl. smoke specs) |
 | CI | All jobs green on the PR | `<PR checks link>` |
 
 **Brakeman, before → after:** 8 → 6 warnings. Removed: 2× Mass Assignment, `users_controller.rb:19` (V7 `:role`, `:account_id`).
