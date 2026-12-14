@@ -1,4 +1,11 @@
 // Service worker: the privileged context. Holds the API token and talks to the vault API.
+import { credentialsForPage } from "./origin-match.mjs";
+
+// Keep settings (incl. the API token) out of page-renderer contexts. Content
+// scripts run inside web pages; without this they could read chrome.storage.local.
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
+});
 
 async function settings() {
   return chrome.storage.local.get(["serverUrl", "apiToken"]);
@@ -14,39 +21,35 @@ async function fetchCredentials() {
   return res.json();
 }
 
-// Is this credential for the page the user is on?
-function matchesPage(credential, pageUrl) {
-  try {
-    const host = new URL(credential.url).hostname;
-    return pageUrl.includes(host);
-  } catch (e) {
-    return false;
-  }
+// Names/companies/URLs only. Secrets never leave the worker except to autofill
+// the exact matching origin.
+function withoutSecrets(list) {
+  return list.map(({ id, name, company, url }) => ({ id, name, company, url }));
 }
 
 async function handle(message, sender) {
+  // Only our own content scripts, popup and options page may call in.
+  if (!sender || sender.id !== chrome.runtime.id) return { error: "forbidden" };
+
   switch (message.type) {
     case "credentialsForPage": {
+      // Trust the sender's real frame URL, never a URL supplied in the message,
+      // and only the top frame (manifest sets all_frames:false as well).
+      if (sender.frameId !== 0) return [];
+      const pageUrl = sender.url || sender.origin;
       const all = await fetchCredentials();
-      return all.filter((c) => matchesPage(c, message.pageUrl));
+      return credentialsForPage(all, pageUrl);
     }
-    case "allCredentials":
-      return fetchCredentials();
-    case "settings":
-      return settings();
+    case "listForPopup":
+      return withoutSecrets(await fetchCredentials());
     default:
       return { error: "unknown message" };
   }
 }
 
-// From our own content scripts and popup.
+// Only our own extension pages and content scripts. No onMessageExternal:
+// external web pages must not be able to reach the vault.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  handle(message, sender).then(sendResponse);
-  return true;
-});
-
-// From the vault web app, so it can show "extension connected" and trigger a sync.
-chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => {
   handle(message, sender).then(sendResponse);
   return true;
 });

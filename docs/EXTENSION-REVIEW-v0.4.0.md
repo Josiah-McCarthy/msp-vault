@@ -125,11 +125,41 @@ companies they're not assigned to. That repeats Part 1's second tenant boundary 
 | X2 | Vault dump via `attacker/steal.html` | ✅ CONFIRMED. `steal.html?ext=<id>` returned all 4 Acme credentials with plaintext secrets (`Fw-Rv-8812!`, `M365-Rv-4471!`, `Dom-Hb-9930!`, `Bk-Hb-2218!`) to an unauthenticated web page. Proves EXT-02. | `docs/evidence/ext/x2-vault-dump.json`, `x2-*.png` |
 | X3 | Popup injection | ✅ CONFIRMED. A credential named `<img src=x onerror=alert(1)><a …>Session expired - click to re-login</a>` rendered in the popup as a broken image + styled red link inside trusted UI. No alert (MV3 CSP blocked the inline script), but the markup rendered. Proves EXT-05. | `docs/evidence/ext/x3-*.png` |
 
-## 5. Fixes
-_pending_
+## 5. Fixes (v0.4.1, branch `fix/extension-v040`)
 
-## 6. Retest
-_pending_
+| Finding | Fix |
+|---|---|
+| EXT-01, EXT-04 | Matching moved to `origin-match.mjs` (exact scheme+host+port). The worker uses the **sender's** real frame URL, never a URL from the message, and only the top frame. Regression test `test/origin-match.test.mjs`. |
+| EXT-02 | `externally_connectable` removed from the manifest; `onMessageExternal` listener deleted. Web pages can no longer reach the extension. Internal handler also checks `sender.id === chrome.runtime.id`. |
+| EXT-03 | `settings` message handler deleted; the token is never returned over messaging. |
+| EXT-05 | Popup builds nodes with `textContent` / `createElement`; no `innerHTML`. |
+| EXT-06 | `permissions` cut to `["storage"]`; host access narrowed to `https://*/*`; content script `all_frames:false`, `https` only. |
+| EXT-07 | `chrome.storage.local.setAccessLevel({accessLevel:"TRUSTED_CONTEXTS"})` on install, so page renderers can't read the token. |
+| EXT-08 | Popup uses a secret-free `listForPopup` projection (names/companies/URLs only). Autofill returns a secret only for the exact matching origin. **Server-side residual** (per-user tokens, per-origin endpoint) tracked below. |
+| EXT-09 | Options rejects a server URL that isn't `https` (or `http://localhost`). |
+
+Regression test proof: against the old substring logic the test fails 2/3 (attacker URLs leak); against the fix it passes 3/3, and the legitimate site still autofills. `node --test` from the repo root: 5/5 (3 extension + 2 zk).
+
+## 6. Retest (reload the extension, rerun each exploit)
+
+| # | Before | After fix | Expected |
+|---|---|---|---|
+| X1 | autofilled `backupadmin` / `Bk-Hb-2218!` | _pending reload_ | fields stay empty (content script no longer runs on `http://localhost`; origin wouldn't match anyway) |
+| X2 | full vault JSON | _pending reload_ | `steal.html`: "chrome.runtime is not exposed to this page." |
+| X3 | red link rendered in popup | _pending reload_ | credential name shows as **literal text**, no rendered link/image |
+| node test | n/a | ✅ 5/5 from repo root | green |
 
 ## 7. Residual risk and go / no-go
-_pending_
+
+**Residual risk (follow-ups, not blockers once §6 is green):**
+- The autofill token is still per-**MSP**, so a tech's extension can fetch companies they aren't assigned to (Part 1's second boundary, at the API layer). Fix server-side: per-user tokens scoped to `accessible_credentials`, and an endpoint that returns only the secret for the exact origin requested.
+- `host_permissions: https://*/*` is still broad (needed because the server URL is user-configured). Consider `optional_host_permissions` granted per configured server.
+- Autofill still fires on page load, not on an explicit user gesture. Lower priority now that matching is exact-origin and top-frame only.
+- `setAccessLevel` needs Chrome 115+; verify the supported-browser floor.
+
+**Decision: GO, conditional.** Ship v0.4.1 **only after**:
+1. All three exploits re-run and fail (§6 table filled, screenshots attached).
+2. `node --test` green in CI on the PR.
+3. The per-MSP token scope (EXT-08 residual) is filed as a tracked follow-up with an owner.
+
+Without conditions 1–2 this is a **NO-GO**: v0.4.0 as written leaks every client credential to any web page, which is a critical, product-defining failure for a password manager.
