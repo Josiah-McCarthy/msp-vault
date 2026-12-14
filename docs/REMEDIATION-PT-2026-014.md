@@ -4,7 +4,7 @@
 |---|---|
 | **Finding ID** | PT-2026-014 |
 | **Issue** | #20 |
-| **Branch / PR** | `fix/pt-2026-014` |
+| **Branch / PR** | `fix/pt-2026-014` / [#23](https://github.com/Josiah-McCarthy/msp-vault/pull/23) |
 | **Status** | Fixed. Pending review. |
 | **Owner** | Josiah McCarthy (Product Security) |
 | **Compliance** | This document serves as SOC 2 evidence for **CC7** (system operations: detection, response and remediation of security events) and **CC8** (change management: the change was tested, reviewed and gated in CI before release). |
@@ -91,7 +91,7 @@ Every Phase 2 attack was replayed against the vulnerable commit and against the 
 | V6 | Mallory sees "Bluepeak Managed Services" | Before: VULNERABLE (Acme header). After: **FIXED**, Bluepeak stats only |
 | V7 | Tom still `tech` in Acme | Before: VULNERABLE (`UPDATE users SET account_id=2, role='admin'`). After: **FIXED**, unchanged |
 | Specs | `bundle exec rspec` green | Before: 9 examples, 9 failures. After: **13 examples, 0 failures** (full suite incl. smoke specs) |
-| CI | All jobs green on the PR | `<PR checks link>` |
+| CI | All jobs green on the PR | **5/5 green** on `0eba059` (Tenant guard, Brakeman, bundler-audit, Node tests, RSpec): [PR #23 checks](https://github.com/Josiah-McCarthy/msp-vault/pull/23/checks) |
 
 **Brakeman, before → after:** 8 → 6 warnings. Removed: 2× Mass Assignment, `users_controller.rb:19` (V7 `:role`, `:account_id`).
 Remaining 6 are the out-of-scope findings in §9 (2× SQLi, XSS, open redirect, unsafe reflection, dangerous send).
